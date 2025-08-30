@@ -259,6 +259,7 @@ services:
     runtime: nvidia
     depends_on:
       - redis
+      - image
     restart: unless-stopped  
 
 networks:
