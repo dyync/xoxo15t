@@ -33,7 +33,7 @@ async def update_timer():
     return f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} bla"
 
 DOCKER_API_URL = f'http://container_backend:{os.getenv("BACKEND_PORT")}/docker'
-IMAGE_DEFAULT = f'http://container_image:{os.getenv("IMAGE_PORT")}/images/sp5rk.png'
+IMAGE_DEFAULT = f'/usr/src/app/image/sp5rk.png'
 REQUEST_TIMEOUT = 300
 
 def wait_for_backend():
@@ -2105,7 +2105,7 @@ def create_app():
                 with gr.Row(visible=True) as row_image:
                     with gr.Column(scale=2):
                         with gr.Accordion(("Image"), open=True, visible=True) as acc_image:
-                            image_output = gr.Image(value="IMAGE_PORT", label="Image", show_label=False)
+                            image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False)
                             image_prompt = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Image prompt", show_label=True, visible=True, lines=3)
                             image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
                             

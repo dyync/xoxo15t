@@ -252,6 +252,7 @@ services:
       - NVIDIA_VISIBLE_DEVICES=all
     volumes:
       - ./frontend:/usr/src/app
+      - ./image:/usr/src/app/image
       - ./utils:/usr/src/app/utils   
       - /var/run/docker.sock:/var/run/docker.sock
       - ../logs:/usr/src/app/logs
